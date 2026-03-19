@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "TabStalker",
+  "version": "1.0.0",
+  "description": "Track active browsing time per site and get notified when you exceed your limits.",
+  "permissions": [
+    "tabs",
+    "alarms",
+    "notifications",
+    "storage",
+    "idle"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
