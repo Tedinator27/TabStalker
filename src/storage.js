@@ -153,12 +153,12 @@ function formatDateKey(d) {
 }
 
 /**
- * Remove time data older than 30 days.
+ * Remove time data older than 90 days.
  */
 export async function cleanupOldData() {
   const timeData = await getTimeData();
   const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - 30);
+  cutoff.setDate(cutoff.getDate() - 90);
   const cutoffKey = formatDateKey(cutoff);
 
   let changed = false;
