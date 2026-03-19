@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TabStalker Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>TabStalker Dashboard</h1>
+      <p class="subtitle" id="date-display">Today</p>
+    </header>
+
+    <!-- Today's Overview -->
+    <section class="card">
+      <h2>Today's Activity</h2>
+      <div class="chart-container">
+        <canvas id="today-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- Site Management -->
+    <section class="card">
+      <h2>Site Management</h2>
+      <div class="controls-row">
+        <input type="text" id="search-input" placeholder="Search sites...">
+        <div class="default-limit-row">
+          <label for="default-limit-input">Default limit:</label>
+          <input type="number" id="default-limit-input" min="1" placeholder="min">
+          <button id="set-default-btn">Set</button>
+        </div>
+      </div>
+      <table id="site-table">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>Today</th>
+            <th>Limit</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="site-table-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Trends -->
+    <section class="card">
+      <h2>30-Day Trends</h2>
+      <div class="controls-row">
+        <select id="trend-filter">
+          <option value="all">All Sites</option>
+        </select>
+      </div>
+      <div class="chart-container">
+        <canvas id="trend-chart"></canvas>
+      </div>
+
+      <div class="summary-cards" id="summary-cards">
+        <div class="summary-card">
+          <div class="summary-value" id="avg-daily">—</div>
+          <div class="summary-label">Avg Daily</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-value" id="top-site">—</div>
+          <div class="summary-label">Most Visited</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-value" id="breach-count">—</div>
+          <div class="summary-label">Limits Hit</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../../lib/chart.min.js"></script>
+  <script src="dashboard.js" type="module"></script>
+</body>
+</html>
