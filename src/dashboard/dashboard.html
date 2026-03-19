@@ -6,78 +6,55 @@
   <link rel="stylesheet" href="dashboard.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="container">
 
-    <!-- Header -->
-    <header>
-      <div class="header-left">
-        <img class="logo-mark" src="../../icons/icon128.png" alt="TabStalker">
-        <div>
-          <h1>TabStalker</h1>
-          <p class="subtitle" id="date-display">Today</p>
-        </div>
-      </div>
-    </header>
+  <div class="dashboard-grid">
 
-    <!-- Stat Cards -->
-    <div class="stat-grid">
-      <div class="stat-card">
-        <div class="stat-icon stat-icon-time">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <div class="stat-content">
-          <span class="stat-label">Today's Screen Time</span>
-          <span class="stat-value" id="today-total">—</span>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon stat-icon-avg">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        </div>
-        <div class="stat-content">
-          <span class="stat-label">Avg Daily</span>
-          <span class="stat-value" id="avg-daily">—</span>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon stat-icon-top">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <div class="stat-content">
-          <span class="stat-label">Most Visited</span>
-          <span class="stat-value stat-value-sm" id="top-site">—</span>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon stat-icon-breach">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </div>
-        <div class="stat-content">
-          <span class="stat-label">Limits Breached</span>
-          <span class="stat-value" id="breach-count">—</span>
-        </div>
+    <!-- Row 1: KPI Cards -->
+    <div class="widget widget-kpi">
+      <span class="widget-title">SCREEN TIME TODAY</span>
+      <div class="kpi-number" id="today-total">—</div>
+      <div class="kpi-compare" id="today-compare"></div>
+    </div>
+
+    <div class="widget widget-kpi">
+      <span class="widget-title">AVG DAILY</span>
+      <div class="kpi-number" id="avg-daily">—</div>
+      <div class="kpi-sub">past 30 days</div>
+    </div>
+
+    <div class="widget widget-kpi">
+      <span class="widget-title">SITES TRACKED TODAY</span>
+      <div class="kpi-number" id="site-count">—</div>
+      <div class="kpi-sub">active domains</div>
+    </div>
+
+    <div class="widget widget-kpi" id="breach-widget">
+      <span class="widget-title">LIMITS BREACHED</span>
+      <div class="kpi-number" id="breach-count">0</div>
+      <div class="kpi-sub">all time</div>
+    </div>
+
+    <!-- Row 2: Today's Activity (bar chart) + Top Sites leaderboard -->
+    <div class="widget widget-chart widget-span-2">
+      <span class="widget-title">ACTIVITY TODAY</span>
+      <div class="chart-box">
+        <canvas id="today-chart"></canvas>
       </div>
     </div>
 
-    <!-- Today's Activity -->
-    <section class="card">
-      <div class="card-header">
-        <h2>Today's Activity</h2>
-        <span class="badge" id="site-count">0 sites</span>
-      </div>
-      <div class="chart-container">
-        <canvas id="today-chart"></canvas>
-      </div>
-    </section>
+    <div class="widget widget-leaderboard widget-span-2">
+      <span class="widget-title">TOP SITES TODAY</span>
+      <div class="leaderboard" id="leaderboard"></div>
+    </div>
 
-    <!-- Trends -->
-    <section class="card">
-      <div class="card-header">
-        <h2>Trends</h2>
-        <div class="header-controls">
+    <!-- Row 3: Trend chart (wide) + CSAT-style gauge for most visited -->
+    <div class="widget widget-chart widget-span-3">
+      <div class="widget-header">
+        <span class="widget-title">SCREEN TIME TREND</span>
+        <div class="widget-controls">
           <div class="period-selector" id="period-selector">
             <button class="period-btn" data-days="7">7D</button>
             <button class="period-btn active" data-days="30">30D</button>
@@ -88,24 +65,34 @@
           </select>
         </div>
       </div>
-      <div class="chart-container chart-container-lg">
+      <div class="chart-box chart-box-lg">
         <canvas id="trend-chart"></canvas>
       </div>
-    </section>
+    </div>
 
-    <!-- Site Management -->
-    <section class="card">
-      <div class="card-header">
-        <h2>Site Management</h2>
-        <div class="header-controls">
+    <div class="widget widget-focus">
+      <span class="widget-title">MOST VISITED</span>
+      <div class="focus-domain" id="top-site">—</div>
+      <div class="focus-time" id="top-site-time">—</div>
+      <div class="focus-bar-wrap">
+        <div class="focus-bar" id="top-site-bar"></div>
+      </div>
+      <div class="kpi-sub" id="top-site-sub">of total screen time</div>
+    </div>
+
+    <!-- Row 4: Site Management table (full width) -->
+    <div class="widget widget-table widget-span-full">
+      <div class="widget-header">
+        <span class="widget-title">SITE MANAGEMENT</span>
+        <div class="widget-controls">
           <div class="search-wrap">
-            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="search-input" placeholder="Search sites...">
+            <svg class="search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-input" placeholder="Search...">
           </div>
           <div class="default-limit-row">
-            <span class="limit-label">Default:</span>
+            <span class="limit-label">Default limit:</span>
             <input type="number" id="default-limit-input" min="1" placeholder="min">
-            <button id="set-default-btn">Apply</button>
+            <button id="set-default-btn">Set</button>
           </div>
         </div>
       </div>
@@ -117,18 +104,27 @@
               <th>Today</th>
               <th>Limit (min)</th>
               <th>Status</th>
-              <th>Actions</th>
+              <th></th>
             </tr>
           </thead>
           <tbody id="site-table-body"></tbody>
         </table>
         <div class="table-empty" id="table-empty" style="display:none;">
-          <p>No sites tracked yet. Start browsing to see your data here.</p>
+          No sites tracked yet. Start browsing to see data.
         </div>
       </div>
-    </section>
+    </div>
 
   </div>
+
+  <!-- Footer bar (Geckoboard-style) -->
+  <footer class="dashboard-footer">
+    <div class="footer-left">
+      <img src="../../icons/icon48.png" alt="" class="footer-logo">
+      <span class="footer-title">TabStalker Dashboard</span>
+    </div>
+    <span class="footer-time" id="footer-time"></span>
+  </footer>
 
   <script src="../../lib/chart.min.js"></script>
   <script src="dashboard.js" type="module"></script>
