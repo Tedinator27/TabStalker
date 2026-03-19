@@ -2,7 +2,6 @@ import { extractDomain, formatTime } from '../utils.js';
 import {
   getTodayData,
   getActiveSession,
-  getConfigs,
   setSiteLimit,
   removeSiteLimit,
   getLimitForDomain,
@@ -67,49 +66,45 @@ async function updateCurrentSite() {
 
 async function updateApproachingList() {
   const todayData = await getTodayData();
-  const { siteConfigs, defaultLimitMs } = await getConfigs();
   const session = await getActiveSession();
   const items = [];
 
   for (const [domain, ms] of Object.entries(todayData)) {
     if (domain === currentDomain) continue; // Already shown above
 
-    const limit = (domain in siteConfigs) ? siteConfigs[domain].limitMs : defaultLimitMs;
-    if (limit === null) continue;
-
     let total = ms;
     if (session && session.domain === domain) {
       total += Date.now() - session.startTime;
     }
 
-    const pct = Math.round((total / limit) * 100);
-    if (pct >= 50) {
-      items.push({ domain, pct });
-    }
+    items.push({ domain, total });
   }
 
-  items.sort((a, b) => b.pct - a.pct);
-  approachingList.replaceChildren(); // Clear safely
+  // Sort by time descending, take top 3
+  items.sort((a, b) => b.total - a.total);
+  const top3 = items.slice(0, 3);
 
-  if (items.length === 0) {
+  approachingList.replaceChildren();
+
+  if (top3.length === 0) {
     noApproaching.style.display = 'block';
     return;
   }
 
   noApproaching.style.display = 'none';
-  for (const item of items) {
+  for (const item of top3) {
     const li = document.createElement('li');
 
     const nameSpan = document.createElement('span');
     nameSpan.className = 'domain-name';
     nameSpan.textContent = item.domain;
 
-    const pctSpan = document.createElement('span');
-    pctSpan.className = `domain-pct ${item.pct >= 100 ? 'danger' : 'warn'}`;
-    pctSpan.textContent = `${item.pct}%`;
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'domain-time';
+    timeSpan.textContent = formatTime(item.total);
 
     li.appendChild(nameSpan);
-    li.appendChild(pctSpan);
+    li.appendChild(timeSpan);
     approachingList.appendChild(li);
   }
 }
